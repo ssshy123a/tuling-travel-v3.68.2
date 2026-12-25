@@ -1,0 +1,202 @@
+[
+  {
+    "text": "五一去重庆玩三天，帮我排个路线",
+    "intent": "plan_trip"
+  },
+  {
+    "text": "下个周末想去苏州住两晚，怎么安排",
+    "intent": "plan_trip"
+  },
+  {
+    "text": "暑假带孩子去青岛，五天左右，预算五千",
+    "intent": "plan_trip"
+  },
+  {
+    "text": "从武汉出发去南京玩两天，坐高铁",
+    "intent": "plan_trip"
+  },
+  {
+    "text": "想找个安静的地方待三天，推荐一下",
+    "intent": "plan_trip"
+  },
+  {
+    "text": "下周去贵阳出差，顺便玩一天",
+    "intent": "plan_trip"
+  },
+  {
+    "text": "和朋友去长沙过周末，预算人均600",
+    "intent": "plan_trip"
+  },
+  {
+    "text": "国庆去西安四天，想看兵马俑",
+    "intent": "plan_trip"
+  },
+  {
+    "text": "明天下雨的话，橘子洲还能去吗",
+    "intent": "adjust_trip"
+  },
+  {
+    "text": "第三天降温，户外行程要不要换",
+    "intent": "adjust_trip"
+  },
+  {
+    "text": "故宫约满了，有什么替代景点",
+    "intent": "adjust_trip"
+  },
+  {
+    "text": "同行的人走不动了，下午少安排一个点",
+    "intent": "adjust_trip"
+  },
+  {
+    "text": "航班取消，今晚的行程怎么办",
+    "intent": "adjust_trip"
+  },
+  {
+    "text": "太热了，把下午的户外改到晚上",
+    "intent": "adjust_trip"
+  },
+  {
+    "text": "去哈尔滨看雪，要带多厚的衣服",
+    "intent": "generate_packing_list"
+  },
+  {
+    "text": "四天三晚的行程，行李箱怎么装",
+    "intent": "generate_packing_list"
+  },
+  {
+    "text": "带老人出门，常备药需要哪些",
+    "intent": "generate_packing_list"
+  },
+  {
+    "text": "厦门海边玩水，需要准备泳衣吗",
+    "intent": "generate_packing_list"
+  },
+  {
+    "text": "帮我看看行李有没有漏",
+    "intent": "generate_packing_list"
+  },
+  {
+    "text": "坐飞机能带充电宝吗",
+    "intent": "generate_packing_list"
+  },
+  {
+    "text": "福州明天会下雨吗",
+    "intent": "query_weather"
+  },
+  {
+    "text": "下周末长沙气温多少",
+    "intent": "query_weather"
+  },
+  {
+    "text": "三亚现在紫外线强不强",
+    "intent": "query_weather"
+  },
+  {
+    "text": "杭州后天适合爬山吗，会下雨吗",
+    "intent": "query_weather"
+  },
+  {
+    "text": "北京今天几度",
+    "intent": "query_weather"
+  },
+  {
+    "text": "青岛周末风大不大",
+    "intent": "query_weather"
+  },
+  {
+    "text": "行程没问题，保存吧",
+    "intent": "save_trip"
+  },
+  {
+    "text": "就定这版，写入我的行程",
+    "intent": "save_trip"
+  },
+  {
+    "text": "把刚才排的存起来",
+    "intent": "save_trip"
+  },
+  {
+    "text": "确认，保存到账户",
+    "intent": "save_trip"
+  },
+  {
+    "text": "不改了，直接存",
+    "intent": "save_trip"
+  },
+  {
+    "text": "这个方案可以，记下来",
+    "intent": "save_trip"
+  },
+  {
+    "text": "这次住的酒店太吵，没睡好",
+    "intent": "feedback"
+  },
+  {
+    "text": "行程安排得很好，下次还找你",
+    "intent": "feedback"
+  },
+  {
+    "text": "景点排队太久，体验不好",
+    "intent": "feedback"
+  },
+  {
+    "text": "下次想住得舒服一点，别太省",
+    "intent": "feedback"
+  },
+  {
+    "text": "这次旅行整体挺满意的",
+    "intent": "feedback"
+  },
+  {
+    "text": "以后出去玩都不想跟团",
+    "intent": "feedback"
+  },
+  {
+    "text": "嗨，在不在",
+    "intent": "chitchat"
+  },
+  {
+    "text": "你都能干什么",
+    "intent": "chitchat"
+  },
+  {
+    "text": "谢谢啦",
+    "intent": "chitchat"
+  },
+  {
+    "text": "你是 AI 吗",
+    "intent": "chitchat"
+  },
+  {
+    "text": "早上好呀",
+    "intent": "chitchat"
+  },
+  {
+    "text": "再见",
+    "intent": "chitchat"
+  },
+  {
+    "text": "帮我叫个外卖",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "明天股票会涨吗",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "帮我查一下快递",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "附近的银行在哪",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "帮我翻译这句话",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "写一首诗",
+    "intent": "out_of_scope"
+  }
+]

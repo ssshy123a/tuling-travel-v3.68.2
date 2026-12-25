@@ -1,0 +1,22 @@
+[
+  { "text": "下周末去长沙，两天，预算800，不想太早起", "destination": "长沙", "days": 2, "budget": 800, "dateRange": "下周末", "preferences": ["不早起"] },
+  { "text": "国庆去西安四天，人均1500，喜欢博物馆", "destination": "西安", "days": 4, "budget": 1500, "dateRange": "国庆", "preferences": ["喜欢博物馆"] },
+  { "text": "9月30日去成都玩三天，坐飞机", "destination": "成都", "days": 3, "budget": null, "dateRange": "9月30日", "transport": "飞机" },
+  { "text": "明天去北京出差一天", "destination": "北京", "days": 1, "budget": null, "dateRange": "明天" },
+  { "text": "五一去厦门五天，预算3000，想吃美食", "destination": "厦门", "days": 5, "budget": 3000, "dateRange": "五一", "preferences": ["偏好美食"] },
+  { "text": "去杭州玩两天，喜欢徒步，不想太累", "destination": "杭州", "days": 2, "budget": null, "preferences": ["喜欢徒步", "偏好轻松行程"] },
+  { "text": "下个月去广州，预算一千", "destination": "广州", "days": null, "budget": 1000 },
+  { "text": "周末去重庆两天两晚，坐高铁", "destination": "重庆", "days": 2, "budget": null, "dateRange": "这周末", "transport": "高铁" },
+  { "text": "三个人去青岛三天，预算两千", "destination": "青岛", "days": 3, "budget": 2000, "people": 3 },
+  { "text": "1月1日去哈尔滨看雪，五天", "destination": "哈尔滨", "days": 5, "budget": null, "dateRange": "1月1日" },
+  { "text": "带爸妈去南京玩三天，不想太赶", "destination": "南京", "days": 3, "budget": null, "preferences": ["偏好轻松行程"] },
+  { "text": "下周末去长沙，预算不超过1000", "destination": "长沙", "days": 2, "budget": 1000, "dateRange": "下周末" },
+  { "text": "去三亚五天，住海边，预算5000", "destination": "三亚", "days": 5, "budget": 5000, "preferences": ["偏好海滨"] },
+  { "text": "去苏州两天，高铁往返，预算600", "destination": "苏州", "days": 2, "budget": 600, "transport": "高铁" },
+  { "text": "11月30日去武汉，玩两天", "destination": "武汉", "days": 2, "dateRange": "11月30日" },
+  { "text": "暑假去厦门，喜欢拍照和美食", "destination": "厦门", "days": null, "budget": null, "preferences": ["偏好拍照", "偏好美食"] },
+  { "text": "去成都四天三晚，预算1.5k", "destination": "成都", "days": 4, "budget": 1500 },
+  { "text": "明天去长沙，预算800元，坐高铁", "destination": "长沙", "days": null, "budget": 800, "dateRange": "明天", "transport": "高铁" },
+  { "text": "下周末去北京，三天，不吃辣", "destination": "北京", "days": 3, "dateRange": "下周末", "preferences": ["不吃辣"] },
+  { "text": "和朋友去青岛玩四天，预算人均1200", "destination": "青岛", "days": 4, "budget": 1200 }
+]

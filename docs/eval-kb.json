@@ -1,0 +1,504 @@
+{
+  "generatedAt": "2026-12-24T08:49:10.656Z",
+  "cases": 20,
+  "hitAt1": 1,
+  "hitAt3": 1,
+  "mrr": 1,
+  "rows": [
+    {
+      "query": "长沙下雨天适合去哪里",
+      "city": "长沙",
+      "expected": [
+        "cs-2"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "cs-2",
+          "title": "长沙雨天与室内备选",
+          "score": 15.296
+        },
+        {
+          "id": "cs-1",
+          "title": "长沙两日经典路线",
+          "score": 9.823
+        },
+        {
+          "id": "sf-2",
+          "title": "登山与雨天安全",
+          "score": 7.393
+        }
+      ]
+    },
+    {
+      "query": "长沙两天怎么玩",
+      "city": "长沙",
+      "expected": [
+        "cs-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "cs-1",
+          "title": "长沙两日经典路线",
+          "score": 15.646
+        },
+        {
+          "id": "cs-2",
+          "title": "长沙雨天与室内备选",
+          "score": 10.576
+        },
+        {
+          "id": "pk-3",
+          "title": "短途两日轻装清单",
+          "score": 3.475
+        }
+      ]
+    },
+    {
+      "query": "故宫和长城需要预约吗",
+      "city": "北京",
+      "expected": [
+        "bj-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "bj-1",
+          "title": "北京经典景点与预约提示",
+          "score": 23.03
+        },
+        {
+          "id": "bj-2",
+          "title": "北京胡同与夜游路线",
+          "score": 10.515
+        },
+        {
+          "id": "pk-5",
+          "title": "冬季与高海拔装备",
+          "score": 2.515
+        }
+      ]
+    },
+    {
+      "query": "厦门两日游路线怎么排",
+      "city": "厦门",
+      "expected": [
+        "xm-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "xm-1",
+          "title": "厦门滨海两日路线",
+          "score": 15.326
+        },
+        {
+          "id": "season-1",
+          "title": "周末短途出行节奏",
+          "score": 3.101
+        },
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 2.944
+        }
+      ]
+    },
+    {
+      "query": "成都看熊猫怎么安排",
+      "city": "成都",
+      "expected": [
+        "cd-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "cd-1",
+          "title": "成都三日慢游路线",
+          "score": 17.266
+        },
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 2.944
+        },
+        {
+          "id": "tr-1",
+          "title": "高铁与飞机怎么选",
+          "score": 2.899
+        }
+      ]
+    },
+    {
+      "query": "西安兵马俑和城墙",
+      "city": "西安",
+      "expected": [
+        "xa-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "xa-1",
+          "title": "西安历史线路线",
+          "score": 24.766
+        },
+        {
+          "id": "bd-1",
+          "title": "旅行预算拆分方法",
+          "score": 0.4
+        },
+        {
+          "id": "bd-2",
+          "title": "学生党省钱策略",
+          "score": 0.4
+        }
+      ]
+    },
+    {
+      "query": "杭州西湖骑行",
+      "city": "杭州",
+      "expected": [
+        "hz-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "hz-1",
+          "title": "杭州西湖周边路线",
+          "score": 25.09
+        },
+        {
+          "id": "bd-1",
+          "title": "旅行预算拆分方法",
+          "score": 0.4
+        },
+        {
+          "id": "bd-2",
+          "title": "学生党省钱策略",
+          "score": 0.4
+        }
+      ]
+    },
+    {
+      "query": "上海城市漫步路线",
+      "city": "上海",
+      "expected": [
+        "sh-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "sh-1",
+          "title": "上海城市漫步路线",
+          "score": 31.421
+        },
+        {
+          "id": "sf-3",
+          "title": "夜间出行与财物安全",
+          "score": 1.597
+        },
+        {
+          "id": "sf-2",
+          "title": "登山与雨天安全",
+          "score": 1.294
+        }
+      ]
+    },
+    {
+      "query": "重庆地形爬坡累不累",
+      "city": "重庆",
+      "expected": [
+        "cq-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "cq-1",
+          "title": "重庆山城路线与体力提示",
+          "score": 21.03
+        },
+        {
+          "id": "tr-2",
+          "title": "市内交通与打车",
+          "score": 2.618
+        },
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 2.604
+        }
+      ]
+    },
+    {
+      "query": "北京胡同晚上去哪",
+      "city": "北京",
+      "expected": [
+        "bj-2"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "bj-2",
+          "title": "北京胡同与夜游路线",
+          "score": 19.618
+        },
+        {
+          "id": "bj-1",
+          "title": "北京经典景点与预约提示",
+          "score": 9.997
+        },
+        {
+          "id": "bd-1",
+          "title": "旅行预算拆分方法",
+          "score": 0.4
+        }
+      ]
+    },
+    {
+      "query": "带什么证件和充电宝",
+      "city": null,
+      "expected": [
+        "pk-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "pk-1",
+          "title": "证件与电子用品清单",
+          "score": 15.208
+        },
+        {
+          "id": "pk-3",
+          "title": "短途两日轻装清单",
+          "score": 2.575
+        }
+      ]
+    },
+    {
+      "query": "下雨要带伞吗",
+      "city": null,
+      "expected": [
+        "pk-2"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "pk-2",
+          "title": "按天气准备衣物",
+          "score": 3.387
+        },
+        {
+          "id": "sf-2",
+          "title": "登山与雨天安全",
+          "score": 3.207
+        },
+        {
+          "id": "pk-5",
+          "title": "冬季与高海拔装备",
+          "score": 2.937
+        }
+      ]
+    },
+    {
+      "query": "短途两天洗漱怎么带",
+      "city": null,
+      "expected": [
+        "pk-3"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "pk-3",
+          "title": "短途两日轻装清单",
+          "score": 15.251
+        },
+        {
+          "id": "season-1",
+          "title": "周末短途出行节奏",
+          "score": 3.574
+        },
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 2.544
+        }
+      ]
+    },
+    {
+      "query": "学生党怎么省钱",
+      "city": null,
+      "expected": [
+        "bd-2"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "bd-2",
+          "title": "学生党省钱策略",
+          "score": 11.422
+        },
+        {
+          "id": "bd-1",
+          "title": "旅行预算拆分方法",
+          "score": 2.97
+        },
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 2.544
+        }
+      ]
+    },
+    {
+      "query": "高铁还是飞机怎么选",
+      "city": null,
+      "expected": [
+        "tr-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "tr-1",
+          "title": "高铁与飞机怎么选",
+          "score": 18.602
+        },
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 2.544
+        },
+        {
+          "id": "pk-1",
+          "title": "证件与电子用品清单",
+          "score": 2.442
+        }
+      ]
+    },
+    {
+      "query": "天气预警以哪里为准",
+      "city": null,
+      "expected": [
+        "sf-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "sf-1",
+          "title": "高风险信息核对提示",
+          "score": 11.33
+        },
+        {
+          "id": "pk-2",
+          "title": "按天气准备衣物",
+          "score": 3.511
+        },
+        {
+          "id": "sf-2",
+          "title": "登山与雨天安全",
+          "score": 2.345
+        }
+      ]
+    },
+    {
+      "query": "海边游泳安全吗",
+      "city": null,
+      "expected": [
+        "sf-4"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "sf-4",
+          "title": "海边与水上活动安全",
+          "score": 10.847
+        },
+        {
+          "id": "pk-4",
+          "title": "夏季与海边装备",
+          "score": 4.735
+        },
+        {
+          "id": "sf-2",
+          "title": "登山与雨天安全",
+          "score": 3.846
+        }
+      ]
+    },
+    {
+      "query": "不能吃辣怎么点菜",
+      "city": null,
+      "expected": [
+        "food-2"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 23.707
+        },
+        {
+          "id": "tr-1",
+          "title": "高铁与飞机怎么选",
+          "score": 2.499
+        }
+      ]
+    },
+    {
+      "query": "旅行预算怎么拆分",
+      "city": null,
+      "expected": [
+        "bd-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "bd-1",
+          "title": "旅行预算拆分方法",
+          "score": 14.952
+        },
+        {
+          "id": "bd-2",
+          "title": "学生党省钱策略",
+          "score": 4.155
+        },
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 2.544
+        }
+      ]
+    },
+    {
+      "query": "重庆洪崖洞夜景",
+      "city": "重庆",
+      "expected": [
+        "cq-1"
+      ],
+      "rank": 1,
+      "top3": [
+        {
+          "id": "cq-1",
+          "title": "重庆山城路线与体力提示",
+          "score": 24.208
+        },
+        {
+          "id": "tr-2",
+          "title": "市内交通与打车",
+          "score": 2.618
+        },
+        {
+          "id": "food-2",
+          "title": "不能吃辣怎么点菜",
+          "score": 2.604
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "total": 30,
+    "cities": 12,
+    "categories": 7
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "tuling-frontend",
+  "private": true,
+  "type": "module",
+  "description": "途灵前端原生 ES module；仅让 Node 测试按 ESM 解析 public/js/*.js，浏览器忽略本文件。"
+}

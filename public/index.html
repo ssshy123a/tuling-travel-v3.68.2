@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>途灵 · 旅行规划与行李清单助手（上下文增强版）</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css?v=20261227a" />
+  <link rel="stylesheet" href="/theme.css?v=20261227a" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">途</span>
+      <div>
+        <h1>途灵 <span class="ver" id="app-version">—</span></h1>
+        <p class="sub">实时地图导航 · 游客影像画廊 · 智能行程工作台</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="mode-badge" class="mode-badge loading"><i></i><span>连接中…</span></span>
+      <button id="btn-ai" class="ghost-btn" type="button">AI 设置</button>
+      <button id="btn-debug" class="ghost-btn" type="button" hidden>调试面板</button>
+      <button id="btn-reset" class="ghost-btn danger" type="button">重置演示</button>
+    </div>
+  </header>
+
+  <section class="trip-overview" id="trip-overview" aria-label="当前行程总览">
+    <div class="ov-lead">
+      <span class="ov-eyebrow">TRIP COMMAND</span>
+      <strong id="ov-destination">等待生成行程</strong>
+      <small id="ov-dates">目的地的行程概览会显示在这里</small>
+    </div>
+    <div class="ov-metric">
+      <span>行程</span>
+      <strong id="ov-days">0</strong>
+      <small>天</small>
+    </div>
+    <div class="ov-metric">
+      <span>工作台</span>
+      <strong id="ov-progress">0%</strong>
+      <small>已完成</small>
+    </div>
+    <div class="ov-metric">
+      <span>行李</span>
+      <strong id="ov-packing">0</strong>
+      <small>项</small>
+    </div>
+    <div class="ov-metric ov-countdown">
+      <span>距离出发</span>
+      <strong id="ov-countdown">待定</strong>
+      <small>行前提醒</small>
+    </div>
+    <section class="weather-window" id="weather-panel" aria-labelledby="weather-city">
+      <span class="weather-icon is-unknown" id="weather-icon" aria-hidden="true">◌</span>
+      <div class="weather-copy">
+        <span id="weather-city">目的地天气</span>
+        <strong id="weather-temp">--°</strong>
+        <small id="weather-today">今日 --~--°</small>
+        <small id="weather-desc">生成行程后自动更新</small>
+      </div>
+      <button id="weather-refresh" type="button" title="刷新天气" aria-label="刷新目的地天气">↻</button>
+      <div class="weather-arrival hidden" id="weather-arrival" role="status" aria-live="polite" hidden>
+        <span id="weather-arrival-label">到达日预测</span>
+        <strong id="weather-arrival-value">等待行程日期</strong>
+        <small id="weather-arrival-detail"></small>
+      </div>
+    </section>
+  </section>
+
+  <div class="page-switcher-wrap">
+    <div class="page-switcher" role="tablist" aria-label="主页面切换">
+      <button class="page-tab is-active" id="page-tab-planning" type="button" role="tab"
+        aria-selected="true" aria-controls="planning-page">
+        <span class="page-tab-icon" aria-hidden="true">✦</span>
+        <span class="page-tab-copy"><small>PLAN &amp; CHAT</small><b>对话规划</b></span>
+      </button>
+      <button class="page-tab" id="page-tab-conversations" type="button" role="tab"
+        aria-selected="false" aria-controls="conversations-page" tabindex="-1">
+        <span class="page-tab-icon" aria-hidden="true">◫</span>
+        <span class="page-tab-copy"><small>DIALOG ARCHIVE</small><b>会话</b></span>
+        <span class="page-tab-count" id="page-conv-count">0 个</span>
+      </button>
+      <button class="page-tab" id="page-tab-trips" type="button" role="tab"
+        aria-selected="false" aria-controls="saved-trips-page" tabindex="-1">
+        <span class="page-tab-icon" aria-hidden="true">▣</span>
+        <span class="page-tab-copy"><small>TRAVEL ARCHIVE</small><b>已保存行程</b></span>
+        <span class="page-tab-count" id="page-trip-count">0 个</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="page-view planning-page" id="planning-page" role="tabpanel" aria-labelledby="page-tab-planning">
+<main class="layout">
+    <!-- 左栏：实时行程 + 行李清单 -->
+    <aside class="left-col">
+      <section class="panel" id="itinerary-panel">
+        <div class="panel-head">
+          <h2>当前行程表</h2>
+          <span class="panel-hint" id="itinerary-hint">草稿</span>
+        </div>
+        <div id="itinerary-box" class="panel-body"><span class="muted">还没有行程。说一句“我想去成都玩3天”，这里会跟着实时变化。</span></div>
+      </section>
+
+      <section class="panel" id="packing-panel" aria-labelledby="packing-title">
+        <div class="panel-head">
+          <h2 id="packing-title">行李清单</h2>
+          <span class="panel-hint"><span class="trip-source" id="packing-source"></span><span id="packing-count">0 项</span></span>
+        </div>
+        <div id="packing-box" class="panel-body" aria-live="polite"><span class="muted">说「帮我列个行李清单」就会按天气和偏好生成。</span></div>
+      </section>
+
+    </aside>
+
+    <section class="chat-col">
+      <div class="chat-head">
+        <div class="chat-title">
+          <strong>对话</strong>
+          <span id="conv-label" class="muted">新会话</span>
+        </div>
+        <div class="chat-status">
+          <span class="live-dot"></span>
+          <span id="latency-label">就绪</span>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div class="quick" id="quick-chips">
+        <button class="chip" type="button" data-text="下周末去长沙，两天，预算800，不想太早起">规划长沙两日行</button>
+        <button class="chip" type="button" data-text="长沙周末下雨吗">查天气</button>
+        <button class="chip" type="button" data-text="帮我列一下要带什么">行李清单</button>
+        <button class="chip" type="button" data-text="就按这个保存">保存行程</button>
+        <button class="chip" type="button" data-text="下午下雨，岳麓山还去吗">雨天调整</button>
+        <button class="chip chip-secondary" type="button" data-text="这次行程太赶了，下次轻松点">反馈记忆</button>
+        <button class="chip" type="button" data-text="帮我做出发提醒">出发提醒</button>
+        <button class="chip chip-secondary" type="button" data-text="解析票据：G1012 11月30日 长沙到广州 08:30-11:05 二等座 314元">票据解析</button>
+        <button class="chip chip-secondary" type="button" data-text="合并偏好：小王：喜欢早起、美食；小李：不吃辣、不早起">合并偏好</button>
+        <button class="chip chip-secondary" type="button" data-text="长沙雨天有什么室内景点">知识检索</button>
+        <button class="chip chip-secondary" type="button" data-text="把行程导出到日历">导出日历</button>
+        <button class="chip chip-secondary" type="button" data-text="识别图片文字">OCR 识图</button>
+        <button class="chip chip-more" id="quick-more" type="button" aria-expanded="false" aria-controls="quick-chips">更多</button>
+      </div>
+
+      <form id="chat-form" class="input-bar">
+        <div class="input-wrap">
+          <div id="attachment-stage" class="attachment-stage" aria-live="polite"></div>
+          <div class="input-row">
+            <button id="btn-attach-image" class="attach-btn" type="button" title="发送图片（自动 OCR 识别文字）">🖼 图片</button>
+            <button id="btn-attach-file" class="attach-btn" type="button" title="发送文件（支持文档/文本，自动提取文本）">📎 文件</button>
+            <input id="file-input" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,image/bmp,.txt,.md,.json,.csv,.log,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip" hidden />
+            <textarea id="chat-input" rows="1" placeholder="说一句话，或附上图片/文件（图片自动 OCR 识别）" autocomplete="off"></textarea>
+            <button id="send-btn" type="submit" class="send-btn">发送</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 右栏：其他功能模块 -->
+    <aside class="right-col">
+      <section class="panel workbench-panel" id="workbench-panel">
+        <div class="panel-head">
+          <div class="panel-title-group"><span class="panel-eyebrow">TRIP BUILD</span><h2>行程工作台</h2></div>
+          <span class="panel-hint" id="workbench-progress">0 / 7</span>
+        </div>
+        <div class="wb-hero">
+          <div class="wb-ring" id="workbench-ring" aria-hidden="true"><div><span id="workbench-ring-value">0%</span><small>完成</small></div></div>
+          <div class="wb-hero-copy">
+            <strong id="workbench-title">准备构建行程</strong>
+            <span id="workbench-caption">每一步都会实时同步到左侧行程表</span>
+          </div>
+        </div>
+        <div class="wb-bar-wrap"><div class="wb-bar" id="workbench-bar"></div></div>
+        <div class="workbench-summary" id="workbench-summary">还没有行程草稿，先上传票据或直接描述行程。</div>
+        <div class="wb-dirty-note hidden" id="workbench-dirty-note"></div>
+        <div class="workbench-stages" id="workbench-stages"></div>
+        <div class="workbench-next" id="workbench-next"></div>
+      </section>
+
+      <section class="panel" id="mapnav-panel" aria-labelledby="mapnav-title">
+        <div class="panel-head">
+          <div class="panel-title-group"><span class="panel-eyebrow">LIVE MAP</span><h2 id="mapnav-title">地图导航</h2></div>
+          <span class="panel-hint" id="mapnav-status">未定位</span>
+        </div>
+        <div class="mapnav-loc">
+          <button id="mapnav-locate" class="mini-btn mapnav-locate-btn" type="button" title="使用浏览器实时定位（Geolocation）">◎ 定位我的位置</button>
+          <span id="mapnav-loc-text" class="muted">尚未定位：点「定位我的位置」获取当前位置</span>
+        </div>
+        <div class="mapnav-dest">
+          <input id="mapnav-dest-input" type="text" placeholder="输入目的地，或点行程安排里的地点" autocomplete="off" />
+          <select id="mapnav-mode" title="出行方式">
+            <option value="driving">驾车</option>
+            <option value="walking">步行</option>
+            <option value="biking">骑行</option>
+            <option value="transit">公交 / 地铁</option>
+            <option value="subway">地铁优先</option>
+            <option value="rail">火车 / 高铁</option>
+            <option value="flight">飞机</option>
+          </select>
+          <button id="mapnav-go" class="mini-btn" type="button">导航</button>
+        </div>
+        <div id="mapnav-recommendation" class="mapnav-recommendation hidden" aria-live="polite"></div>
+        <div id="mapnav-transit-options" class="mapnav-transit-options hidden">
+          <label>
+            <span>出发时间</span>
+            <input id="mapnav-depart-at" type="datetime-local" aria-label="公共交通出发时间" />
+          </label>
+          <label class="transit-strategy-field">
+            <span>方案偏好</span>
+            <select id="mapnav-transit-strategy" aria-label="公共交通方案偏好">
+              <option value="0">推荐方案</option>
+              <option value="1">最经济</option>
+              <option value="2">最少换乘</option>
+              <option value="3">最少步行</option>
+            </select>
+          </label>
+        </div>
+        <div class="mapnav-stage">
+          <div id="mapnav-map" class="tmap" role="application" aria-label="可拖动、可缩放的路线地图"></div>
+          <div class="mapnav-sim-pill"><i></i><span id="mapnav-sim-label">等待路线</span></div>
+          <div class="tmap-controls tmap-controls-zoom" aria-label="地图缩放">
+            <button id="mapnav-zoom-in" type="button" title="放大地图" aria-label="放大地图">＋</button>
+            <button id="mapnav-zoom-out" type="button" title="缩小地图" aria-label="缩小地图">－</button>
+          </div>
+          <div class="tmap-controls tmap-controls-action" aria-label="地图操作">
+            <button id="mapnav-play" type="button" title="播放路线演示" aria-label="播放路线演示" disabled>▶</button>
+            <button id="mapnav-recenter" type="button" title="回到路线或当前位置" aria-label="回到路线或当前位置">◎</button>
+            <button id="mapnav-expand" type="button" title="展开地图" aria-label="展开地图">⤢</button>
+          </div>
+        </div>
+        <div id="mapnav-result" class="mapnav-result"><span class="muted">点行程里的地点，地图会自动绘制路线并演示行进过程。</span></div>
+        <div class="mapnav-attr-note">地图 © OpenStreetMap 贡献者 · 驾车/步行/骑行 OSRM · 公交/地铁/铁路 高德开放平台</div>
+      </section>
+
+      <section class="panel place-detail-panel" id="place-detail-panel" aria-labelledby="place-detail-title">
+        <div class="panel-head">
+          <div class="panel-title-group"><span class="panel-eyebrow">TRAVELER GALLERY</span><h2 id="place-detail-title">景点与游客照</h2></div>
+          <span class="panel-hint" id="place-detail-hint">未选择</span>
+        </div>
+        <div id="place-detail-box" class="panel-body"><span class="muted">点击行程里的景点，查看故事、公开许可影像，也可以添加只保存在本机的游客照。</span></div>
+      </section>
+
+      <section class="panel" id="sidebar-reminder-panel" aria-labelledby="sidebar-reminder-title" hidden>
+        <div class="panel-head">
+          <h2 id="sidebar-reminder-title">行前提醒</h2>
+          <span class="panel-hint"><span class="trip-source" id="sidebar-reminder-source"></span><span id="sidebar-reminder-countdown" aria-live="polite">日期待定</span></span>
+        </div>
+        <div id="sidebar-reminder-box" class="panel-body" aria-live="polite"><span class="muted">生成行程后会自动给出倒计时与提醒。</span></div>
+      </section>
+
+      <section class="panel" id="memory-panel">
+        <div class="panel-head">
+          <h2>长期记忆</h2>
+          <span class="panel-hint" id="memory-count">0 条</span>
+        </div>
+        <div id="memory-box" class="panel-body"><span class="muted">暂无记忆</span></div>
+      </section>
+
+      <details class="panel collapsible debug-panel" id="debug-panel" hidden>
+        <summary>
+          <h2>运行调试</h2>
+          <span class="debug-summary" id="debug-summary">等待消息</span>
+        </summary>
+        <div class="debug-body">
+          <div class="debug-grid">
+            <div class="debug-kv"><span>意图</span><b id="dbg-intent">—</b></div>
+            <div class="debug-kv"><span>置信度</span><b id="dbg-confidence">—</b></div>
+            <div class="debug-kv"><span>来源</span><b id="dbg-source">—</b></div>
+            <div class="debug-kv"><span>延迟</span><b id="dbg-latency">—</b></div>
+          </div>
+          <div class="slot-list" id="dbg-slots"><span class="muted">等待第一条消息…</span></div>
+          <div class="mini-title">工具调用</div>
+          <div class="tool-list" id="dbg-tools"><span class="muted">暂无</span></div>
+          <div class="mini-title">知识来源</div>
+          <div class="kb-refs" id="dbg-refs"><span class="muted">暂无</span></div>
+          <details class="raw-details">
+            <summary>原始事件</summary>
+            <pre id="dbg-json">{}</pre>
+          </details>
+        </div>
+      </details>
+
+
+      <details class="panel collapsible" id="system-panel" hidden>
+        <summary><h2>系统状态</h2><span class="panel-hint" id="system-hint">查看</span></summary>
+        <div class="panel-body" id="system-box"><span class="muted">加载中…</span></div>
+      </details>
+
+
+      <details class="panel collapsible" id="kb-panel" hidden>
+        <summary><h2>知识库检索</h2><span class="panel-hint" id="kb-mode">RAG</span></summary>
+        <form id="kb-form" class="mini-form">
+          <input id="kb-input" type="text" placeholder="例如：长沙下雨天去哪" />
+          <button type="submit" class="mini-btn">检索</button>
+        </form>
+        <div id="kb-results" class="kb-results"><span class="muted">输入关键词查看命中条目与来源</span></div>
+      </details>
+    </aside>
+  </main>
+  </div>
+
+  <section class="page-view conversations-page" id="conversations-page" role="tabpanel"
+    aria-labelledby="page-tab-conversations" hidden>
+    <div class="panel saved-page-shell conversations-page-shell" id="conversations-panel" aria-labelledby="conversations-title">
+      <header class="saved-page-head">
+        <div>
+          <span class="panel-eyebrow">DIALOG ARCHIVE</span>
+          <h2 id="conversations-title">会话</h2>
+          <p>打开历史对话继续规划，或整理不再需要的会话；选择后会自动回到对话规划页。</p>
+        </div>
+        <div class="saved-page-actions">
+          <span class="panel-hint" id="conv-count">0 个</span>
+          <button id="btn-new-conv" class="primary-btn" type="button" title="开始一个新会话">新会话</button>
+          <button class="mini-btn" id="btn-conv-back" type="button">继续规划</button>
+        </div>
+      </header>
+      <div id="conv-list" class="panel-body saved-trip-grid conversation-grid" aria-live="polite"><span class="muted">暂无历史会话</span></div>
+      <button id="conv-load-more" class="mini-btn conv-load-more-btn hidden" type="button">加载更多</button>
+    </div>
+  </section>
+
+  <section class="page-view saved-trips-page" id="saved-trips-page" role="tabpanel"
+    aria-labelledby="page-tab-trips" hidden>
+    <div class="panel saved-page-shell" id="trips-panel" aria-labelledby="trips-title">
+      <header class="saved-page-head">
+        <div>
+          <span class="panel-eyebrow">TRAVEL ARCHIVE</span>
+          <h2 id="trips-title">已保存行程</h2>
+          <p>选择当前行程、查看日程或下载日历，全部操作集中在同一页面。</p>
+        </div>
+        <div class="saved-page-actions">
+          <span class="panel-hint" id="trip-count">0 个</span>
+          <button class="mini-btn" id="btn-saved-back" type="button">继续规划</button>
+        </div>
+      </header>
+      <div id="trip-box" class="panel-body saved-trip-grid" aria-live="polite"><span class="muted">暂无行程</span></div>
+    </div>
+  </section>
+
+  <div id="ai-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ai-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="ai-title">AI 设置</h2>
+        <button id="ai-close" class="ghost-btn" type="button">关闭</button>
+      </div>
+      <p class="modal-note">
+        配置保存在本机 <code>server/.env</code>，保存后立即生效；Key 不会回显。
+        同一提供商留空 Key 可沿用旧 Key，切换提供商时需要重新填写。
+      </p>
+      <div class="free-banner">
+        <div class="fb-icon">✓</div>
+        <div class="fb-text">
+          <b>当前默认 Pollinations，无需 API Key，开箱即用</b>（匿名免费额度，不支持图片输入）。<br />
+          <b>更智能推荐：智谱 GLM-4.7-Flash</b>——30B 级免费模型，<b>多轮上下文更连贯、工具调用更强</b>，
+          搭配免费视觉 OCR <code>glm-4v-flash</code>；需在 <a href="https://bigmodel.cn" target="_blank" rel="noopener">bigmodel.cn</a> 免费注册获取 Key。<br />
+          向量检索为收费能力，留空后自动回退 BM25，不影响对话与联动。
+        </div>
+      </div>
+      <label class="ai-field">提供商
+        <select id="ai-provider"></select>
+      </label>
+      <div class="ai-grid">
+        <label class="ai-field">Base URL
+          <input id="ai-base-url" type="text" placeholder="https://api.deepseek.com/v1" autocomplete="off" />
+        </label>
+        <label class="ai-field">对话模型
+          <input id="ai-model" type="text" placeholder="deepseek-chat" autocomplete="off" />
+        </label>
+      </div>
+      <div class="ai-grid">
+        <label class="ai-field">检索模型（Embedding）
+          <input id="ai-embedding-model" type="text" placeholder="留空即只用 BM25 关键词检索（免费）" autocomplete="off" />
+        </label>
+        <label class="ai-field">API Key
+          <input id="ai-api-key" type="password" placeholder="留空则沿用当前 Key" autocomplete="new-password" />
+        </label>
+      </div>
+      <p class="modal-note">
+        检索模型用于把知识库和问题转成向量，做语义召回；<b>属于收费能力，留空即可</b>，
+        自动回退 BM25 关键词检索，不影响对话与联动。
+      </p>
+      <div id="ai-status-line" class="ai-status-line muted">正在读取配置…</div>
+      <div class="modal-actions">
+        <button id="ai-reindex" class="ghost-btn" type="button">重建知识索引</button>
+        <button id="ai-reset" class="ghost-btn danger" type="button">回退本地模式</button>
+        <button id="ai-test" class="ghost-btn" type="button">测试连接</button>
+        <button id="ai-save" class="send-btn" type="button">保存并启用</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/js/main.js?v=20261227a"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "tuling-travel",
+  "version": "3.68.2",
+  "description": "途灵——旅行规划与行李清单助手（多模态附件 + 文档正文抽取 + Windows 离线 OCR + 规则→上下文改写→守卫→可选大模型兜底意图识别 + 用户声明今天 + 行程中断识别 + 往返日期与时长单位识别 + 时段角色 + 草稿兜底提醒 + 向量混合检索 + 长期记忆 + OpenAPI）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests",
+    "eval:intent": "node scripts/eval-intent.js",
+    "eval:kb": "node scripts/eval-kb.js",
+    "eval:kb:hybrid": "node scripts/eval-kb-hybrid.js",
+    "eval": "npm run eval:intent && npm run eval:kb",
+    "smoke": "node scripts/smoke.js",
+    "smoke:multimodal": "node scripts/smoke-multimodal.js",
+    "smoke:stream": "node scripts/smoke-stream.js",
+    "smoke:ocr": "node scripts/smoke-llm-ocr.js",
+    "smoke:workbench": "node scripts/smoke-workbench.js",
+    "e2e:browser": "node scripts/e2e-browser-smoke.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {}
+}

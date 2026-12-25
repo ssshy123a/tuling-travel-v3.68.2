@@ -1,0 +1,22 @@
+[
+  { "query": "长沙下雨天适合去哪里", "city": "长沙", "expected": ["cs-2"] },
+  { "query": "长沙两天怎么玩", "city": "长沙", "expected": ["cs-1"] },
+  { "query": "故宫和长城需要预约吗", "city": "北京", "expected": ["bj-1"] },
+  { "query": "厦门两日游路线怎么排", "city": "厦门", "expected": ["xm-1"] },
+  { "query": "成都看熊猫怎么安排", "city": "成都", "expected": ["cd-1"] },
+  { "query": "西安兵马俑和城墙", "city": "西安", "expected": ["xa-1"] },
+  { "query": "杭州西湖骑行", "city": "杭州", "expected": ["hz-1"] },
+  { "query": "上海城市漫步路线", "city": "上海", "expected": ["sh-1"] },
+  { "query": "重庆地形爬坡累不累", "city": "重庆", "expected": ["cq-1"] },
+  { "query": "北京胡同晚上去哪", "city": "北京", "expected": ["bj-2"] },
+  { "query": "带什么证件和充电宝", "city": null, "expected": ["pk-1"] },
+  { "query": "下雨要带伞吗", "city": null, "expected": ["pk-2"] },
+  { "query": "短途两天洗漱怎么带", "city": null, "expected": ["pk-3"] },
+  { "query": "学生党怎么省钱", "city": null, "expected": ["bd-2"] },
+  { "query": "高铁还是飞机怎么选", "city": null, "expected": ["tr-1"] },
+  { "query": "天气预警以哪里为准", "city": null, "expected": ["sf-1"] },
+  { "query": "海边游泳安全吗", "city": null, "expected": ["sf-4"] },
+  { "query": "不能吃辣怎么点菜", "city": null, "expected": ["food-2"] },
+  { "query": "旅行预算怎么拆分", "city": null, "expected": ["bd-1"] },
+  { "query": "重庆洪崖洞夜景", "city": "重庆", "expected": ["cq-1"] }
+]
